@@ -169,7 +169,7 @@ export function OtherBuilders({ place, yards, yard }) {
         <ul>
             {yards.filter((y) => y.name !== yard).map((y) => <li key={y.name}><a href={`/boat_register/builder/?name=${encodeURIComponent(y.name)}&place=${encodeURIComponent(place)}`}>{y.name}</a> ({y.count})</li>)}
         </ul>
-        <Contact text={yard || 'Contact The Editors'} />
+        <Contact label={'Contact The Editors'} topic='yard' text={`Someone would like to discuss the yard ${yard} further.`}  />
     </>;
 }
 

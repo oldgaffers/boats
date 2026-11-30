@@ -14,19 +14,18 @@ import { postGeneralEnquiry } from '../util/api';
 
 function ContactDialog({
     open,
-    user,
-    member,
     onSend,
     onCancel,
     title,
-    topic
+    topic,
+    text,
 }) {
     const [email, setEmail] = useState(user?.email || '');
-    const [text, setText] = useState("");
+    const [message, setMessage] = useState("");
     const [valid, setValid] = useState(!!email);
 
     const onClickSend = () => {
-        onSend({ type: topic, text, email, member });
+        onSend({ topic, text: `${text}\n${message}`, to: email });
     }
 
     const handleEmailChange = (e) => {
@@ -57,7 +56,7 @@ function ContactDialog({
                     fullWidth
                 />
                 <TextField
-                    onChange={(e) => setText(e.target.value)}
+                    onChange={(e) => setMessage(e.target.value)}
                     margin="dense"
                     label="About your enquiry"
                     type="text"
@@ -81,7 +80,7 @@ function ContactDialog({
     );
 }
 
-export default function Contact({ member, text = 'Contact' }) {
+export default function Contact({ label='Contact', topic, text, to='boatregister@oga.org.uk' }) {
     const [open, setOpen] = useState(false);
     const [snackBarOpen, setSnackBarOpen] = useState(false);
     const { user } = useAuth0();
@@ -98,13 +97,13 @@ export default function Contact({ member, text = 'Contact' }) {
         setSnackBarOpen(false);
     }
 
-    const handleSend = ({ id, boat_name, oga_no, type, email, text, owners }) => {
+    const handleSend = () => {
         setOpen(false);
-        const data = { type, id, boat_name, oga_no, email, text, owners, member };
+        const data = { to, text };
         if (user?.name) {
             data.name = user.name;
         }
-        postGeneralEnquiry('public', 'contact', data)
+        postGeneralEnquiry('public', topic, data)
             .then((response) => {
                 if (response.ok) {
                     setSnackBarOpen(true);
@@ -128,7 +127,7 @@ export default function Contact({ member, text = 'Contact' }) {
                 color="success"
                 onClick={handleClickOpen}
             >
-                {text}
+                {label}
             </Button>
             <ContactDialog
                 open={open}
@@ -136,8 +135,9 @@ export default function Contact({ member, text = 'Contact' }) {
                 members={member}
                 onCancel={handleCancel}
                 onSend={handleSend}
-                title={text}
-                topic='contact'
+                title={label}
+                topic={topic}
+                text={text}
             />
             <Snackbar
                 anchorOrigin={{ vertical: "bottom", horizontal: "right" }}

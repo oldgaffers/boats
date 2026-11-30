@@ -173,7 +173,7 @@ export default function ownersTable({ owners, onUpdate }) {
                         },
                     },
                 }}
-            />;
+            />
         </AccordionDetails>
         <AccordionActions>
             <Button size="small" onClick={handleAddRow}>

@@ -6,6 +6,7 @@ import { Switch } from '@mui/material';
 import { m2dsqf, m2f } from '../util/format';
 import SailTable from './sailtable';
 import ConditionalText from './conditionaltext';
+import { DataGrid } from '@mui/x-data-grid';
 
 function param(label, value, metric = false) {
     if (value === undefined || value === null) {
@@ -372,6 +373,8 @@ export default function HandicapForm({ boat }) {
     const handleChange = (event) => {
         setMetric(event.target.checked);
     };
+    const hd = {...boat.handicap_data, ...boat};
+    const sails = Object.entries(boat.handicap_data).filter(([, val]) => val.luff).map(([name, sail], id) => ({id, name, ...sail}));
     return (
         <>
             <Typography>To assist with keeping the boat register up to date and accurate members have been asked
@@ -421,19 +424,34 @@ export default function HandicapForm({ boat }) {
                 <Typography>
                     LOD is length on deck, LWL excludes the rudder and Beam is the widest part of the hull (outside
                     measurement) excluding rubbing strakes and other appendages.</Typography>
-                <Typography variant='h6'>Additional Information used in the handicap calculation</Typography>
-                <Typography color="blue">Rig Type = {boat?.rig_type}</Typography>
-                <Typography color="blue">Propellor Type = {boat.handicap_data?.propellor?.type || 'not specified'}</Typography>
-                <Typography color="blue">Displacement = {boat.handicap_data.displacement || 'not known'} kg</Typography>
-                <Typography color="blue">Hull Shape (Solent) = {boat.handicap_data?.solent?.hull_shape || 'not known'}</Typography>
-                <ConditionalText label='Hull Shape (Solent)' value={boat.handicap_data?.solent?.hull_shape || 'not known'}/>
-                <ConditionalText label="LOD" value={param('', boat.handicap_data.length_on_deck, metric)} />
-                <ConditionalText label="LWL" value={param('', boat.handicap_data.length_on_waterline, metric)} />
-                <ConditionalText label="beam" value={param('', boat.handicap_data.beam, metric)} />
-                <ConditionalText label="draft" value={param('', boat.handicap_data.draft, metric)} />
-                <ConditionalText label="Fore triangle base" value={param('', boat.handicap_data.fore_triangle_base, metric)} />
-                <ConditionalText label="Fore triangle height" value={param('', boat.handicap_data.fore_triangle_height, metric)} />
-                <SailTable handicapData={boat.handicap_data} />
+                <DataGrid
+                    autoHeight
+                    hideFooter
+                    label='Additional Information used in the handicap calculation'
+                    rows={[{ id: 1, ...hd }]}
+                    columns={[
+                        { field: 'rig_type', headerName: 'Rig Type' },
+                        { field: 'propellor?.type', headerName: 'Propellor Type' },
+                        { field: 'displacement', headerName: 'Displacement' },
+                        { field: 'hull_form', headerName: 'Hull Form' },
+                        { field: 'solent.hull_shape', headerName: 'Hull Shape (Solent)' },
+                        { field: 'length_on_deck', headerName: 'LoD' },
+                        { field: 'length_on_waterline', headerName: 'LWL' },
+                        { field: 'beam', headerName: 'Beam' },
+                        { field: 'draft', headerName: 'Draft' },
+                        { field: 'fore_triangle_base', headerName: 'Fore triangle base' },
+                        { field: 'fore_triangle_height', headerName: 'Fore triangle height' },                        
+                    ]}
+                />
+                <Typography>Sails</Typography>
+                <DataGrid
+                    autoHeight hideFooter
+                    rows={sails}
+                    columns={[
+                        { field: 'name'},
+                        { field: 'luff', valueFormatter: (val) => param('', val, metric)},
+                    ]}
+                />
             </Stack>
         </>
     );
