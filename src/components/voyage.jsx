@@ -186,10 +186,9 @@ export default function Voyage({ voyage }) {
     const { user } = useAuth0();
 
     function handleSubmit(from, fromEmail) {
-        console.log(from, fromEmail);
         setOpen(false);
         const data = interestEmail(from, fromEmail, user, voyage);
-        postGeneralEnquiry('public', 'contact', data)
+        postGeneralEnquiry('public', 'voyage', data)
             .then((response) => {
                 setSnackBarOpen(true);
             })
