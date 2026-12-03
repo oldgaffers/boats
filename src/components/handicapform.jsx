@@ -9,7 +9,7 @@ import ConditionalText from './conditionaltext';
 import { DataGrid } from '@mui/x-data-grid';
 
 function param(label, value, metric = false) {
-    if (value === undefined || value === null) {
+    if (value === undefined || value === null || value === 0) {
         return label;
     }
     if (metric) {
