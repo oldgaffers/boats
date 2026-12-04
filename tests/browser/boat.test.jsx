@@ -25,7 +25,6 @@ vi.mock('../../src/util/api.js', () => ({
   getBoatLastModified: () => Promise.resolve(vi.fn()),
   nextOgaNo: () => Promise.resolve(vi.fn()),
   openPr: () => Promise.resolve(undefined),
-  shuffleBoats: () => Promise.resolve(undefined),
   getLargestImage: () => Promise.resolve(undefined),
   getFilterable: () => Promise.resolve(undefined),
   getFleets: () => Promise.resolve(undefined),
