@@ -10,10 +10,9 @@ import Typography from '@mui/material/Typography';
 import Snackbar from "@mui/material/Snackbar";
 import Grid from "@mui/material/Grid";
 import { CircularProgress } from '@mui/material';
-import LoginButton from './loginbutton';
-import { DDFPayPalButtons } from './ddf/paypal';
-import { disposeOgaNo, nextOgaNo, postGeneralEnquiry } from '../util/api';
-import { getFilterable } from '../util/api';
+import LoginButton from '../loginbutton';
+import { DDFPayPalButtons } from '../ddf/paypal';
+import { disposeOgaNo, getFilterable, nextOgaNo, postGeneralEnquiry } from '../../util/api';
 
 const UNLISTED = "My boat isn't listed";
 

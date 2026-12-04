@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "test": "vitest",
     "preview": "vite preview",
-    "coverage": "vitest run --coverage",
+    "coverage": "vitest run --coverage --coverage.include=src/**/*.js,jsx,mjs} --coverage.exclude=src/old/* --coverage.reporter=text --coverage.reporter=html --coverage.reporter=lcov",
     "test:browser": "vitest --config=vitest.browser.config.js"
   },
   "dependencies": {

@@ -1,15 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import FormFieldGrid from '@data-driven-forms/mui-component-mapper/form-field-grid/form-field-grid';
-import { validationError } from '@data-driven-forms/mui-component-mapper/validation-error/validation-error';
-import { meta } from '@data-driven-forms/common/prop-types-templates';
+import FormFieldGrid from '@data-driven-forms/common/form-field-grid';
+import { validationError } from '@data-driven-forms/common/validation-error';
+import { meta } from '@data-driven-forms/common/meta';
 import DDFSelect from '@data-driven-forms/common/select';
-import parseInternalValue from '@data-driven-forms/common/select/parse-internal-value';
-import { useFieldApi } from '@data-driven-forms/react-form-renderer';
-import { TextField, CircularProgress } from '@mui/material';
+import parseInternalValue from '@data-driven-forms/common/parse-internal-value';
+import { useFieldApi } from '@data-driven-forms/common/use-field-api';
+import { Autocomplete, TextField, CircularProgress } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { Autocomplete } from '@mui/material';
 
 /**
  * Returns label of selected option

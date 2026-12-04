@@ -3,9 +3,9 @@ import { useAuth0 } from "@auth0/auth0-react";
 import CircularProgress from "@mui/material/CircularProgress";
 import { Box, Tab, Tabs } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import { PublicFleetView } from './fleetview';
-import { getScopedData } from '../util/api';
-import EntryTable from './rbc60entrytable';
+import { PublicFleetView } from '../fleet/fleetview';
+import { getScopedData } from '../../util/api';
+import EntryTable from 'rbc60entrytable';
 import RCBEntryMap from './rbc60map';
 
 function RBCEntryTable() {

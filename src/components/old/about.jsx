@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import CssBaseline from '@mui/material/CssBaseline';
-import LeftMenu from './leftmenu';
-import DrawerController from './drawercontroller';
+import LeftMenu from '../leftmenu';
+import DrawerController from '../drawercontroller';
+import { useTheme } from '@mui/material/styles';
 import { makeStyles } from '@mui/styles';
 import Iframe from 'react-iframe'
 import Container from '@mui/material/Container';
-import { boatRegisterHome } from '../util/constants';
+import { boatRegisterHome } from '../../util/constants';
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -23,9 +24,9 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-function Tech({ window }) {
+function About({ window }) {
 
-  const classes = useStyles();
+  const classes = useStyles(useTheme());
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleDrawerToggle = () => {
@@ -51,7 +52,7 @@ function Tech({ window }) {
         <Iframe 
           className={classes.frame}
           frameBorder={0}
-          url={`${boatRegisterHome}/tech.html`}
+          url={`${boatRegisterHome}/about.html`}
         />
         </Container>
      </Paper>
@@ -59,4 +60,4 @@ function Tech({ window }) {
   );
 }
 
-export default Tech
+export default About
