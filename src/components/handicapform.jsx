@@ -11,9 +11,9 @@ import { DataGrid } from '@mui/x-data-grid';
 function param(label, value, metric = false) {
     if (value === undefined || value === null || value === 0) {
         return label;
-    }
+    }a
     if (metric) {
-        return `${label}=${value.toFixed(2)} m`;
+        return `${label}=${Number(value).toFixed(2)} m`;
     }
     return `${label}=${m2f(value)}`;
 }
