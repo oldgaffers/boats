@@ -31,15 +31,6 @@ export async function putGeneralEnquiry(scope, subject, data) {
   )).json();
 }
 
-export async function shuffleBoats() {
-  return (await fetch(
-    `${api1}/${stage}/shuffle`,
-    {
-      method: 'POST',
-    }
-  )).json();
-}
-
 export async function postBoatData(data) {
   // console.log('postBoatData', data);
   // return { ok: true };
