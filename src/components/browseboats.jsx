@@ -6,8 +6,6 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Divider from '@mui/material/Divider';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Stack } from '@mui/material';
 import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
-import ShuffleBoatsButton from './shuffleboats';
-import RoleRestricted from './rolerestrictedcomponent';
 import FilterBoats from "./filterboats";
 import SortingAndPagination from "./sortingandpagination";
 import BoatCards from './boatcards';
@@ -59,11 +57,6 @@ export default function BrowseBoats({
     <Box>
       <Stack direction='row' spacing={2} margin={2}>
         <Welcome />
-        <Box maxHeight={200}>
-          <RoleRestricted role='editor'>
-            <ShuffleBoatsButton />
-          </RoleRestricted>
-        </Box>
       </Stack>
       <Accordion defaultExpanded={true}>
         <AccordionSummary expandIcon={<ExpandCircleDownIcon />}>
