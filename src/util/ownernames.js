@@ -40,15 +40,18 @@ export function ownerMembershipNumbers(ownerships = []) {
     return [...new Set(rawMemberNumbers)]; // e.g. husband and wife owners
 }
 
-export function useGetMemberData(subject, filter) {
+export function useGetMemberData(m) {
     const [data, setData] = useState();
     const { user, getAccessTokenSilently, logout } = useAuth0();
-
+    const filter = {
+        fields: 'id,membership,firstname,lastname,GDPR',
+        member: m,
+    };
     useEffect(() => {
         if (user && !data) {
             getAccessTokenSilently()
                 .then(async (accessToken) => {
-                    const d = await getScopedData('member', subject, filter, accessToken);
+                    const d = await getScopedData('member', 'members', filter, accessToken);
                     setData(d?.Items ?? []);
                 }).catch((e) => {
                     console.error('Error getting access token:', e);
@@ -64,10 +67,6 @@ export function useGetMemberData(subject, filter) {
 export function useGetOwnerNames(ownerships = []) {
     const m = ownerMembershipNumbers(ownerships);
     const defaultMembers = ownerships.map((r) => ({ member: r.member, id: r.id, GDPR: true, firstname: 'not', lastname: 'fetched' }));
-    const f = {
-        fields: 'id,membership,firstname,lastname,GDPR',
-        member: m,
-    };
-    const members = useGetMemberData('members', f);
+    const members = useGetMemberData(m);
     return ownershipsWithNames(ownerships, members || defaultMembers);
 }
