@@ -6,7 +6,7 @@ import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
 import { toHast } from '@googleworkspace/google-docs-hast';
 
-const apiWeb = 'https://5li1jytxma.execute-api.eu-west-1.amazonaws.com/default/doc';
+const apiWeb = 'https://k48re86dr8.execute-api.eu-west-1.amazonaws.com/default/doc';
 
 export async function getApiWeb(doc, accessToken) {
   return (await fetch(
