@@ -59,7 +59,7 @@ export function useGetMemberData(m) {
                     alert('Login has expired. please log in again');
                 });
         }
-    }, [subject, filter, user, getAccessTokenSilently]);
+    }, [filter, user, getAccessTokenSilently]);
 
     return data;
 }
