@@ -30,7 +30,6 @@ import {
   disposeOgaNo,
   postGeneralEnquiry,
   putGeneralEnquiry,
-  shuffleBoats,
   postBoatData,
   postCrewEnquiry,
   geolocate,
@@ -218,16 +217,6 @@ describe('api util', () => {
     const callArgs = fetchMock.mock.calls[0];
     expect(callArgs[1].method).toBe('PUT');
     expect(res).toEqual({ ok: true });
-  });
-
-  it('shuffleBoats posts shuffle request', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ json: async () => ({ shuffled: true }) });
-    globalThis.fetch = fetchMock;
-    const res = await shuffleBoats();
-    expect(fetchMock).toHaveBeenCalled();
-    const callArgs = fetchMock.mock.calls[0];
-    expect(callArgs[1].method).toBe('POST');
-    expect(res).toEqual({ shuffled: true });
   });
 
   it('postBoatData posts boat data to Lambda URL', async () => {
