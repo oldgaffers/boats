@@ -156,7 +156,7 @@ export async function getPlaces() {
 }
 
 export async function getUploadCredentials() {
-  return (await fetch(`${api1}/${stage}/upload_credentials`)).json();
+  return (await fetch(`${api1}/${stage}/public/credentials`)).json();
 }
 
 export async function createPhotoAlbum(name, oga_no) {
