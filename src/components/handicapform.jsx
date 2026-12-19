@@ -405,14 +405,14 @@ export default function HandicapForm({ boat }) {
             </Stack>
             <HandicapDiagram boat={boat} metric={metric} />
             <Stack>
-                <Typography variant='h6'>Sail Dimensions</Typography>
+                <Typography variant='h4'>Sail Dimensions</Typography>
                 <Typography>Mainsail, mizzen and main and mizzen
                     topsails, and schooners’ foresails and
                     fore-topsails, are measured as the
                     actual sail dimensions, not the spar
                     lengths. Headsails - it is the size of the
                     foretriangle that is measured.</Typography>
-                <Typography variant='h6'>Foretriangle</Typography>
+                <Typography variant='h4'>Foretriangle</Typography>
                 <Typography>I is measured from deck to the top of
                     the highest headsail halyard sheave
                     (for jib topsail if one can be flown).
@@ -420,10 +420,11 @@ export default function HandicapForm({ boat }) {
                 <Typography>J is
                     measured from the foreside of the mast to the eye of the fitting which sets the tack of the furthest forward headsail, or to the sheave of
                     the jib outhaul at the end of the bowsprit.</Typography>
-                <Typography variant='h6'>Hull</Typography>
+                <Typography variant='h4'>Hull</Typography>
                 <Typography>
                     LOD is length on deck, LWL excludes the rudder and Beam is the widest part of the hull (outside
                     measurement) excluding rubbing strakes and other appendages.</Typography>
+<Typography variant='h4'>Additional Information used in the handicap calculation</Typography>
                 <DataGrid
                     autoHeight
                     hideFooter
@@ -443,13 +444,13 @@ export default function HandicapForm({ boat }) {
                         { field: 'fore_triangle_height', headerName: 'Fore triangle height' },                        
                     ]}
                 />
-                <Typography>Sails</Typography>
+<Typography variant='h4'>Sails</Typography>
                 <DataGrid
                     autoHeight hideFooter
                     rows={sails}
                     columns={[
                         { field: 'name'},
-                        { field: 'luff', valueFormatter: (val) => param('', val, metric)},
+                        { field: 'luff', valueFormatter: (val) = val},
                     ]}
                 />
             </Stack>
