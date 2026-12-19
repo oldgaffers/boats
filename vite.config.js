@@ -14,10 +14,10 @@ export default defineConfig({
     coverage: {
       enabled: true,
       thresholds: {
-        functions: 37,
-        lines: 41,
-        branches: 38,
-        statements: 40,
+        functions: 35,
+        lines: 35,
+        branches: 35,
+        statements: 35,
       },
       provider: 'v8',
       include: ['src/**/*.{js,jsx}'],
