@@ -12,10 +12,16 @@ function param(label, value, metric = false) {
     if (value === undefined || value === null || value === 0) {
         return label;
     }
+    let formatted = '';
     if (metric) {
-        return `${label}=${Number(value).toFixed(2)} m`;
+        formatted = `${Number(value).toFixed(2)} m`;
+    } else {
+        formatted = m2f(value);
     }
-    return `${label}=${m2f(value)}`;
+    if (label) {
+      return `${label}=${formatted}`;
+    }
+    return formatted;
 }
 
 function HorizontalDimension({ x, y, rotation = 0, length, label }) {
