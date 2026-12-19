@@ -456,11 +456,11 @@ export default function HandicapForm({ boat }) {
                     rows={sails}
                     columns={[
                         { field: 'name'},
-                        { field: 'luff'},
-                        { field: 'head'},
-                        { field: 'leach'},
-                        { field: 'foot'},
-                        { field: 'perpendicular'},
+                        { field: 'luff',                        valueFormatter: ({ value }) => param(null, value, metric)},
+                        { field: 'head', valueFormatter: ({ value }) => param(null, value, metric)},
+                        { field: 'leach', valueFormatter: ({ value }) => param(null, value, metric)},
+                        { field: 'foot', valueFormatter: ({ value }) => param(null, value, metric)},
+                        { field: 'perpendicular', valueFormatter: ({ value }) => param(null, value, metric)},
                     ]}
                 />
             </Stack>
