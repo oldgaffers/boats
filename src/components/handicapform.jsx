@@ -431,6 +431,7 @@ export default function HandicapForm({ boat }) {
                     LOD is length on deck, LWL excludes the rudder and Beam is the widest part of the hull (outside
                     measurement) excluding rubbing strakes and other appendages.</Typography>
 <Typography variant='h4'>Additional Information used in the handicap calculation</Typography>
+<Typography variant='h5'>Misc.</Typography>
                 <DataGrid
                     autoHeight
                     hideFooter
@@ -450,7 +451,7 @@ export default function HandicapForm({ boat }) {
                         { field: 'fore_triangle_height', headerName: 'Fore triangle height' },                        
                     ]}
                 />
-<Typography variant='h4'>Sails</Typography>
+<Typography variant='h5'>Sails</Typography>
                 <DataGrid
                     autoHeight hideFooter
                     rows={sails}
@@ -458,8 +459,8 @@ export default function HandicapForm({ boat }) {
                         { field: 'name'},
                         { field: 'luff',                        valueFormatter: ({ value }) => param(null, value, metric)},
                         { field: 'head', valueFormatter: ({ value }) => param(null, value, metric)},
-                        { field: 'leach', valueFormatter: ({ value }) => param(null, value, metric)},
                         { field: 'foot', valueFormatter: ({ value }) => param(null, value, metric)},
+                        { field: 'leach', valueFormatter: ({ value }) => param(null, value, metric)},
                         { field: 'perpendicular', valueFormatter: ({ value }) => param(null, value, metric)},
                     ]}
                 />
