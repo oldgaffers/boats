@@ -219,8 +219,11 @@ export async function getScopedData(scope, subject, filters, accessToken) {
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`;
   }
+  let qsp = '';
+  if (filters)
+    qsp = `?${new URLSearchParams(filters)}`;
   const r = await fetch(
-    `${api1}/${stage}/${scope}/${subject}?${new URLSearchParams(filters)}`,
+    `${api1}/${stage}/${scope}/${subject}${qsp}`,
     {
       headers,
     });
