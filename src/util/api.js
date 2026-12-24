@@ -20,17 +20,6 @@ export async function clearNewValues() {
   Object.keys(newValues).forEach((k) => { delete newValues[k]; });
 }
 
-export async function putGeneralEnquiry(scope, subject, data) {
-  return (await fetch(
-    `${api1}/${stage}/${scope}/${subject}`,
-    {
-      method: 'PUT',
-      body: JSON.stringify(data),
-      headers: { 'content-type': 'application/json' }
-    }
-  )).json();
-}
-
 export async function postBoatData(data) {
   // console.log('postBoatData', data);
   // return { ok: true };
@@ -44,7 +33,7 @@ export async function postBoatData(data) {
   );
 }
 
-export async function postScopedData(scope, subject, data, accessToken) {
+export async function postScopedData(scope, subject, data, accessToken=null) {
   const headers = {
     'content-type': 'application/json',
   };
@@ -62,14 +51,7 @@ export async function postScopedData(scope, subject, data, accessToken) {
 }
 
 export async function postGeneralEnquiry(scope, subject, data) {
-  return fetch(
-    `${api1}/${stage}/${scope}/${subject}`,
-    {
-      method: 'POST',
-      body: JSON.stringify(data),
-      headers: { 'content-type': 'application/json' }
-    }
-  );
+  return postScopedData(scope, subject, data);
 }
 
 export async function postCrewEnquiry(data) {
