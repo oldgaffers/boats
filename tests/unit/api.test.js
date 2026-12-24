@@ -28,8 +28,6 @@ import {
   getLargestImage,
   nextOgaNo,
   disposeOgaNo,
-  postGeneralEnquiry,
-  putGeneralEnquiry,
   postBoatData,
   postCrewEnquiry,
   geolocate,
@@ -197,25 +195,6 @@ describe('api util', () => {
     expect(fetchMock).toHaveBeenCalled();
     const callArgs = fetchMock.mock.calls[0];
     expect(callArgs[1].method).toBe('POST');
-    expect(res).toEqual({ ok: true });
-  });
-
-  it('postGeneralEnquiry posts data to API', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
-    globalThis.fetch = fetchMock;
-    await postGeneralEnquiry('scope', 'subject', { msg: 'test' });
-    expect(fetchMock).toHaveBeenCalled();
-    const callArgs = fetchMock.mock.calls[0];
-    expect(callArgs[1].method).toBe('POST');
-  });
-
-  it('putGeneralEnquiry puts data to API', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ json: async () => ({ ok: true }) });
-    globalThis.fetch = fetchMock;
-    const res = await putGeneralEnquiry('scope', 'subject', { msg: 'test' });
-    expect(fetchMock).toHaveBeenCalled();
-    const callArgs = fetchMock.mock.calls[0];
-    expect(callArgs[1].method).toBe('PUT');
     expect(res).toEqual({ ok: true });
   });
 
