@@ -8,7 +8,7 @@ import componentMapper from "@data-driven-forms/mui-component-mapper/component-m
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import Grid from "@mui/material/Grid";
-import { putGeneralEnquiry } from '../../util/api';
+import { postScopedData } from '../../util/api';
 
 export default function OGA60({ onClose, onCancel }) {
 
@@ -28,7 +28,7 @@ export default function OGA60({ onClose, onCancel }) {
             ...rest,
             member: ddf.member || rest.member,
         }
-        putGeneralEnquiry('public', 'enquiry', data)
+        postScopedData('public', 'enquiry', data)
         .then((response) => {
             if (response.ok) {
                 onClose();
