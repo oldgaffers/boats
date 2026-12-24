@@ -38,9 +38,10 @@ export default function FleetButtons({
             getAccessTokenSilently().then(async (accessToken) => {
                 const f = await getFleets('public', null, accessToken);
                 if (id) {
-                    const mine = await getFleets('member', { owner_gold_id: id }, accessToken);
+                    const s = new Set(await getFleets('member', { owner_gold_id: id }, accessToken));
                     const shared = await getFleets('member', { public: true }, accessToken);
-                    f.push(...mine, ...shared);
+                    s.add(...shared);
+                    f.push(...s);
                 }
                 onFleetsUpdated(f);
             }).catch((e) => {
