@@ -18,17 +18,3 @@ export function IntroText({ view }) {
       }
       return <BoatRegisterIntro />;
 }
-
-export default function Intro({ view }) {
-    // console.log('Intro', view);
-    return (
-      <Accordion defaultExpanded={true}>
-        <AccordionSummary expandIcon={<ExpandCircleDownIcon />}>
-          <Typography>About the boat Register</Typography>
-        </AccordionSummary>
-        <AccordionDetails>
-          <IntroText view={view}/>
-        </AccordionDetails>
-      </Accordion>
-    );
-  }
