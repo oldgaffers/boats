@@ -24,6 +24,17 @@ function ExportOptions({ name, boats, filters }) {
   return '';
 }
 
+function AddBoatInMainView({view}) {
+  if (view === 'sell') {
+    return '';
+  }
+  return (
+    <Box maxHeight={200}>
+      <EditButton boat={{}} label='Add Boat' />
+    </Box>
+  );
+}
+
 export default function BrowseBoats({
   onPageChange,
   onPageSizeChange,
@@ -64,9 +75,7 @@ export default function BrowseBoats({
         </AccordionSummary>
         <AccordionDetails>
           <IntroText view={state.view} />
-          <Box maxHeight={200}>
-            <EditButton boat={{}} label='Add Boat' />
-          </Box>
+          <AddBoatInMainView view={state.view} />
         </AccordionDetails>
       </Accordion>
       <Accordion defaultExpanded={true}>
