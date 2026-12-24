@@ -17,7 +17,7 @@ export default function BoatsForSaleIntro() {
             </Typography>
             <Typography variant="body1">
                 Members can use the register to advertise their boat for sale. The
-                first step is to make sure the boat is on the register.</Typography>
+                first step is to make sure the boat is on the register and that our records have you as the owner. Search for it on the main Browse the Register page. If you turn the Only My Boats switch on and your boat is not showing, turn it off and filter by name. if your boat still doesn't show then you can use the Add Boat button. If your boat is on the register, you can claim it by clicking the More button and then the I Have Edits button. once we know you are the owner, the same button will let you put the boat for sale.</Typography>
         </>
     );
 }
